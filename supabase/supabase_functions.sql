@@ -259,3 +259,19 @@ BEGIN
   RETURN COALESCE(v_result, '[]'::JSON);
 END;
 $$;
+
+-- =====================
+-- 8. Eliminar Producto (Admin / Staff)
+-- =====================
+CREATE OR REPLACE FUNCTION public.delete_product_admin(p_product_id UUID)
+RETURNS json
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+BEGIN
+    -- Permitimos que cualquier usuario autenticado (staff o admin) elimine productos
+    DELETE FROM public.products WHERE id = p_product_id;
+
+    RETURN json_build_object('success', true);
+END;
+$$;
