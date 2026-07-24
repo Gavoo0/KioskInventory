@@ -382,8 +382,14 @@ export default function CatalogPage() {
   }
 
   const handleDelete = async (id) => {
-    await deleteProduct(id)
-    setDeleteConfirm(null)
+    try {
+      await deleteProduct(id)
+      setDeleteConfirm(null)
+    } catch (err) {
+      console.error(err)
+      alert('Error al eliminar: ' + err.message)
+      setDeleteConfirm(null)
+    }
   }
 
   const handleMovement = async (productId, quantity, type) => {
