@@ -55,10 +55,9 @@ export function useProducts() {
   }
 
   const deleteProduct = async (id) => {
-    const { error } = await supabase
-      .from('products')
-      .delete()
-      .eq('id', id)
+    const { error } = await supabase.rpc('delete_product_admin', {
+      p_product_id: id
+    })
 
     if (error) throw error
     setProducts(prev => prev.filter(p => p.id !== id))
