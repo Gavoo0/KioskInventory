@@ -1,16 +1,35 @@
-# React + Vite
+# KioskInventory
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web para gestionar el inventario de un kiosco. Permite registrar ventas y otros movimientos de stock, mantener un catálogo de productos y consultar indicadores de inventario y ventas desde un panel.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dashboard.** Consultar el valor del stock, la cantidad de productos, las alertas de stock crítico, los productos más vendidos y la evolución mensual de las ventas.
+- **Catálogo.** Crear y editar productos, consultar existencias y registrar entradas o salidas.
+- **Movimientos de stock.** Registrar el movimiento y actualizar las existencias en una misma operación de base de datos.
+- **Acceso y administración.** Iniciar sesión con Supabase Auth y gestionar los usuarios desde el panel de administración según su rol.
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, Vite y React Router para la interfaz. Tailwind CSS para los estilos y Recharts para los gráficos. Supabase aporta autenticación y una base PostgreSQL con políticas de acceso por fila.
 
-## Expanding the Oxlint configuration
+## Ejecutar en local
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Necesitas Node.js, npm y un proyecto de Supabase de desarrollo.
+
+1. Clona el repositorio e instala las dependencias:
+
+   ```bash
+   git clone https://github.com/Gavoo0/KioskInventory.git
+   cd KioskInventory
+   npm ci
+   ```
+
+2. Ejecuta [`supabase/setup_complete.sql`](./supabase/setup_complete.sql) desde el SQL Editor de un proyecto nuevo de Supabase para crear el esquema, las políticas y las funciones. Usa una cuenta de prueba autorizada para entrar al panel.
+3. Copia [`.env.example`](./.env.example) a `.env` y completa `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` con los valores de tu proyecto.
+4. Ejecuta `npm run dev` y abre la dirección que muestre Vite. Puedes usar `npm run lint` para revisar el código y `npm run build` para compilar la aplicación.
+
+## Estructura
+
+- [`src/pages`](./src/pages) contiene el dashboard, el catálogo, el acceso y la administración.
+- [`supabase`](./supabase) contiene los scripts de base de datos y las funciones de inventario.
